@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxliyo — Mening eng yaqin do'stim</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(135deg, #fff0f5 0%, #fce4ec 40%, #f8bbd0 100%);
+    min-height: 100vh;
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .petals {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .petal {
+    position: absolute;
+    width: 12px;
+    height: 18px;
+    background: #f48fb1;
+    border-radius: 50% 50% 50% 0;
+    opacity: 0.5;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-40px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+    text-align: center;
+  }
+
+  .hero {
+    margin-bottom: 40px;
+    animation: fadeUp 1s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .flower-emoji {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 16px;
+    animation: sway 3s ease-in-out infinite;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50%       { transform: rotate(5deg); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: #880e4f;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    color: #ad1457;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 36px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(194, 24, 91, 0.12);
+    animation: fadeUp 1s ease both;
+  }
+
+  .card:nth-child(2) { animation-delay: 0.15s; }
+  .card:nth-child(3) { animation-delay: 0.30s; }
+  .card:nth-child(4) { animation-delay: 0.45s; }
+
+  .card-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #880e4f;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    font-size: 15px;
+    color: #6d4c5e;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .message-box {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+
+  .message-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #880e4f;
+    line-height: 1.9;
+    font-style: italic;
+  }
+
+  .hearts-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 32px 0;
+    animation: fadeUp 1s ease 0.75s both;
+  }
+
+  .heart {
+    font-size: 24px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  .heart:nth-child(2) { animation-delay: 0.2s; }
+  .heart:nth-child(3) { animation-delay: 0.4s; }
+  .heart:nth-child(4) { animation-delay: 0.6s; }
+  .heart:nth-child(5) { animation-delay: 0.8s; }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.3); }
+  }
+
+  .footer {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #ad1457;
+    font-weight: 300;
+    letter-spacing: 1px;
+    animation: fadeUp 1s ease 0.9s both;
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<div class="container">
+
+  <div class="hero">
+    <span class="flower-emoji">🌸</span>
+    <h1>Maxliyo</h1>
+    <p class="subtitle">Mening eng yaqin do'stim</p>
+  </div>
+
+  <div class="card">
+    <span class="card-icon">✨</span>
+    <h2>Sen kimsan?</h2>
+    <p>Sen — hayotimning eng chiroyli sahifalaridan birisan. Har bir kulgiying, har bir so'zing mening uchun qimmatli. Sening mehribonliging va donoliging meni har doim hayratga soladi.</p>
+  </div>
+
+  <div class="card">
+    <span class="card-icon">🌷</span>
+    <h2>Do'stligimiz haqida</h2>
+    <p>Do'stlik — bu oltin, lekin sening bilan bo'lgan do'stligimiz undan ham qimmatli. Har gal uchrashamizda yuragim quvonchga to'ladi. Sen bor ekan, hech qachon yolg'iz emasman.</p>
+  </div>
+
+  <div class="card">
+    <span class="card-icon">💫</span>
+    <h2>Sening xususiyatlaring</h2>
+    <p>Aqlli, kuchli va sabr-qanoatli. Qiyinchilik vaqtida ham tabassum qilishni biladigan, boshqalarga yordam berishdan lazzat oladigan — mana shu sensan, Maxliyo.</p>
+  </div>
+
+  <div class="message-box">
+    <p>
+      "Do'stlik — yuz yillik guldir,<br>
+      Uni suv bilan emas —<br>
+      Mehr bilan tozalaymiz."<br><br>
+      Senga minnatdorman, do'stim. 🌸
+    </p>
+  </div>
+
+  <div class="hearts-row">
+    <span class="heart">💗</span>
+    <span class="heart">💕</span>
+    <span class="heart">💖</span>
+    <span class="heart">💕</span>
+    <span class="heart">💗</span>
+  </div>
+
+  <p class="footer">Maxliyo uchun — cheksiz muhabbat bilan 🌸</p>
+
+</div>
+
+<script>
+  const petalsContainer = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (4 + Math.random() * 5) + 's';
+    p.style.animationDelay = (Math.random() * 6) + 's';
+    p.style.opacity = 0.3 + Math.random() * 0.4;
+    const hue = 330 + Math.floor(Math.random() * 30);
+    p.style.background = `hsl(${hue}, 80%, 75%)`;
+    petalsContainer.appendChild(p);
+  }
+</script>
+
+</body>
+</html>
